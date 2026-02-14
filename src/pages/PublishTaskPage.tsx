@@ -252,13 +252,15 @@ export default function PublishTaskPage() {
 
     // 对于付费任务，先检查余额
     if (budget > 0) {
+      let accountBalance = 0;
       try {
         const account = await getUserAccount(user.id);
-        setCurrentBalance(account.balance);
+        accountBalance = account.balance;
+        setCurrentBalance(accountBalance);
         
         // 使用整数（分）进行比较，避免浮点数精度问题
         const budgetFen = yuanToFen(budget);
-        const balanceFen = yuanToFen(account.balance);
+        const balanceFen = yuanToFen(accountBalance);
         
         if (compareMoney(balanceFen, budgetFen) < 0) {
           // 余额不足，弹出充值窗口
@@ -272,14 +274,14 @@ export default function PublishTaskPage() {
       }
 
       // 余额充足，检查是否需要短信验证
-      // 安全规则：只要充值前用户余额 >= 200元，就必须进行短信验证
+      // 安全规则：任务金额 >= 200元 且 用户余额 >= 200元 时，必须进行短信验证
       // 条件：
       // 1. 任务金额 >= 200元
-      // 2. 充值前用户余额 >= 200元（currentBalance 是充值前的余额）
+      // 2. 用户当前余额 >= 200元（使用 accountBalance 而不是状态变量 currentBalance，避免异步问题）
       // 3. 未验证过
       const needSmsVerification = 
         budget >= SMS_VERIFICATION_THRESHOLD && 
-        currentBalance >= SMS_VERIFICATION_THRESHOLD && 
+        accountBalance >= SMS_VERIFICATION_THRESHOLD && 
         !smsVerified;
       
       if (needSmsVerification) {
@@ -492,7 +494,8 @@ export default function PublishTaskPage() {
     const shouldSkipSms = currentBalance < SMS_VERIFICATION_THRESHOLD;
     setSkipSmsVerification(shouldSkipSms);
     
-    // 更新余额
+    // 更新余额（用于后续显示）
+    const oldBalance = currentBalance;
     setCurrentBalance(newBalance);
     
     // 延迟一下，让用户看到充值成功的提示
@@ -502,9 +505,10 @@ export default function PublishTaskPage() {
       
       // 检查是否需要短信验证
       // 条件：任务金额 >= 200 && 充值前余额 >= 200 && 未验证过
+      // 注意：这里使用 oldBalance（充值前的余额），而不是状态变量 currentBalance
       const needSmsVerification = 
         budget >= SMS_VERIFICATION_THRESHOLD && 
-        currentBalance >= SMS_VERIFICATION_THRESHOLD && 
+        oldBalance >= SMS_VERIFICATION_THRESHOLD && 
         !smsVerified;
       
       if (needSmsVerification) {
