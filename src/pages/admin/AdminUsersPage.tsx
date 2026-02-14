@@ -206,7 +206,7 @@ export default function AdminUsersPage() {
                 <div>
                   <p className="text-sm text-muted-foreground">高信用用户</p>
                   <p className="text-2xl font-bold text-green-600">
-                    {users.filter((u) => u.creator_rating >= 4.0).length}
+                    {users.filter((u) => u.creator_rating >= 80).length}
                   </p>
                 </div>
                 <Shield className="w-8 h-8 text-green-600" />
@@ -262,7 +262,7 @@ export default function AdminUsersPage() {
                           <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
                             <span>手机: {user.phone}</span>
                             <span>
-                              创作者评分: {user.creator_rating?.toFixed(1) || '0.0'} / 5.0
+                              创作者信用分: {user.creator_rating || 0}
                             </span>
                             <span>完成任务: {user.creator_total_tasks || 0} 个</span>
                             {user.total_disputes > 0 && (

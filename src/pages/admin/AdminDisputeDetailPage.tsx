@@ -387,15 +387,15 @@ export default function AdminDisputeDetailPage() {
                   </div>
                 )}
                 <div>
-                  <Label>发布者评分</Label>
-                  <p className="mt-1">{dispute.publisher_rating?.toFixed(1) || '0.0'} / 5.0</p>
+                  <Label>发布者信用分</Label>
+                  <p className="mt-1 font-bold text-primary">{dispute.publisher_credit_score || 0}</p>
                 </div>
                 <div>
-                  <Label>发布任务数</Label>
+                  <Label>发布任务总数</Label>
                   <p className="mt-1">{dispute.publisher_total_tasks || 0} 个</p>
                 </div>
                 <div>
-                  <Label>任务完成率</Label>
+                  <Label>发布者完成率</Label>
                   <p className="mt-1">{dispute.publisher_completion_rate?.toFixed(1) || '0.0'}%</p>
                 </div>
               </CardContent>
@@ -421,16 +421,22 @@ export default function AdminDisputeDetailPage() {
                   </div>
                 )}
                 <div>
-                  <Label>创作者评分</Label>
-                  <p className="mt-1">{dispute.creator_rating?.toFixed(1) || '0.0'} / 5.0</p>
+                  <Label>创作者信用分</Label>
+                  <p className="mt-1 font-bold text-primary">{dispute.creator_credit_score || 0}</p>
                 </div>
                 <div>
-                  <Label>完成任务数</Label>
-                  <p className="mt-1">{dispute.creator_total_tasks || 0} 个</p>
+                  <Label>接单总数 / 完成单数</Label>
+                  <p className="mt-1">{dispute.creator_total_tasks || 0} 个已完成</p>
                 </div>
-                <div>
-                  <Label>任务完成率</Label>
-                  <p className="mt-1">{dispute.creator_completion_rate?.toFixed(1) || '0.0'}%</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label>完成率</Label>
+                    <p className="mt-1">{dispute.creator_completion_rate?.toFixed(1) || '0.0'}%</p>
+                  </div>
+                  <div>
+                    <Label>按时率</Label>
+                    <p className="mt-1">{dispute.creator_ontime_rate?.toFixed(1) || '0.0'}%</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>

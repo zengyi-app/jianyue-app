@@ -92,7 +92,7 @@ export interface DisputeDetail {
   publisher_phone: string;
   publisher_name?: string;
   publisher_avatar?: string;
-  publisher_rating?: number;
+  publisher_credit_score?: number;
   publisher_total_tasks?: number;
   publisher_completion_rate?: number;
   
@@ -101,9 +101,10 @@ export interface DisputeDetail {
   creator_phone: string;
   creator_name?: string;
   creator_avatar?: string;
-  creator_rating?: number;
+  creator_credit_score?: number;
   creator_total_tasks?: number;
   creator_completion_rate?: number;
+  creator_ontime_rate?: number;
   
   // 裁决信息
   resolution?: {
@@ -639,18 +640,19 @@ export async function getDisputeDetail(disputeId: string) {
     publisher_phone: raw.publisher?.phone || '未知',
     publisher_name: raw.publisher?.nickname,
     publisher_avatar: raw.publisher?.avatar_url,
-    publisher_rating: raw.publisher?.publisher_rating,
-    publisher_total_tasks: raw.publisher?.publisher_total_tasks,
-    publisher_completion_rate: raw.publisher?.publisher_completion_rate,
+    publisher_credit_score: raw.publisher?.credit_score,
+    publisher_total_tasks: raw.publisher?.total_tasks,
+    publisher_completion_rate: raw.publisher?.completion_rate,
     
     // 创作者信息
     creator_id: raw.creator?.id || '',
     creator_phone: raw.creator?.phone || '未知',
     creator_name: raw.creator?.nickname,
     creator_avatar: raw.creator?.avatar_url,
-    creator_rating: raw.creator?.creator_rating,
-    creator_total_tasks: raw.creator?.creator_total_tasks,
-    creator_completion_rate: raw.creator?.creator_completion_rate,
+    creator_credit_score: raw.creator?.credit_score,
+    creator_total_tasks: raw.creator?.total_tasks,
+    creator_completion_rate: raw.creator?.completion_rate,
+    creator_ontime_rate: raw.creator?.ontime_rate,
     
     // 裁决信息
     resolution: raw.dispute?.decision ? {
