@@ -211,6 +211,11 @@ export const confirmTask = async (taskId: string, role: 'publisher' | 'creator')
   if (fetchError) throw fetchError;
   if (!task) throw new Error('任务不存在');
 
+  // 【新增】仲裁状态检查
+  if (task.status === 'disputed') {
+    throw new Error('任务正在仲裁中，无法执行此操作');
+  }
+
   // 验证权限
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('用户未登录');
@@ -734,6 +739,18 @@ export const uploadSubmissionFile = async (file: File, userId: string, taskId: s
   if (file.size > maxSize) {
     throw new Error('文件大小超过 1GB 限制');
   }
+  // 先获取当前任务状态，防止仲裁中提交
+  const { data: task, error: taskError } = await supabase
+    .from('tasks')
+    .select('status')
+    .eq('id', taskId)
+    .single();
+  
+  if (taskError) throw taskError;
+  if (task?.status === 'disputed') {
+    throw new Error('任务正在仲裁中，无法上传作品');
+  }
+
 
   // 验证文件类型
   const allowedTypes = [
@@ -792,6 +809,18 @@ export const getNextSubmissionVersion = async (taskId: string): Promise<number> 
 export const createSubmission = async (
   submission: Omit<TaskSubmission, 'id' | 'created_at' | 'reviewed_at' | 'version' | 'status'>
 ): Promise<TaskSubmission> => {
+  // 先获取当前任务状态，防止仲裁中提交
+  const { data: task, error: taskError } = await supabase
+    .from('tasks')
+    .select('status')
+    .eq('id', submission.task_id)
+    .single();
+  
+  if (taskError) throw taskError;
+  if (task?.status === 'disputed') {
+    throw new Error('任务正在仲裁中，无法提交作品');
+  }
+
   // 自动计算版本号
   const nextVersion = await getNextSubmissionVersion(submission.task_id);
   
