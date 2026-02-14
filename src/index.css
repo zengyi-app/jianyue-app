@@ -1,0 +1,94 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* 专业蓝主题配色 - 剪约平台 */
+    --background: 0 0% 100%;
+    --foreground: 210 20% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 15%;
+    /* 主色：专业蓝 #2E86C1 */
+    --primary: 200 62% 47%;
+    --primary-foreground: 0 0% 100%;
+    /* 辅助色：温和灰 #85929E */
+    --secondary: 200 10% 57%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 200 15% 95%;
+    --muted-foreground: 200 10% 45%;
+    --accent: 200 62% 92%;
+    --accent-foreground: 200 62% 47%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 200 62% 47%;
+    --chart-1: 200 62% 47%;
+    --chart-2: 200 50% 60%;
+    --chart-3: 200 40% 70%;
+    --chart-4: 200 30% 80%;
+    --chart-5: 200 20% 85%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 20% 15%;
+    --sidebar-primary: 200 62% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 62% 92%;
+    --sidebar-accent-foreground: 200 62% 47%;
+    --sidebar-border: 200 15% 88%;
+    --sidebar-ring: 200 62% 47%;
+  }
+
+  .dark {
+    --background: 210 30% 8%;
+    --foreground: 0 0% 95%;
+    --card: 210 30% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 210 30% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 200 62% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 15% 25%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 200 15% 15%;
+    --muted-foreground: 200 10% 65%;
+    --accent: 200 62% 15%;
+    --accent-foreground: 200 62% 55%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 15% 20%;
+    --input: 200 15% 20%;
+    --ring: 200 62% 55%;
+    --chart-1: 200 62% 55%;
+    --chart-2: 200 50% 65%;
+    --chart-3: 200 40% 75%;
+    --chart-4: 200 30% 80%;
+    --chart-5: 200 20% 85%;
+    --sidebar-background: 210 30% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 200 62% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 62% 15%;
+    --sidebar-accent-foreground: 200 62% 55%;
+    --sidebar-border: 200 15% 20%;
+    --sidebar-ring: 200 62% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

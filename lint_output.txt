@@ -1,0 +1,8 @@
+src/pages/TasksPage.tsx(217,12): error TS7053: Element implicitly has an 'any' type because expression of type 'TaskStatus' can't be used to index type '{ published: string; in_progress: string; submitted: string; completed: string; cancelled: string; }'.
+  Property 'arbitration_completed' does not exist on type '{ published: string; in_progress: string; submitted: string; completed: string; cancelled: string; }'.
+src/pages/TasksPage.tsx(228,12): error TS7053: Element implicitly has an 'any' type because expression of type 'TaskStatus' can't be used to index type '{ published: "default"; in_progress: "secondary"; submitted: "secondary"; completed: "outline"; cancelled: "destructive"; }'.
+  Property 'arbitration_completed' does not exist on type '{ published: "default"; in_progress: "secondary"; submitted: "secondary"; completed: "outline"; cancelled: "destructive"; }'.
+src/pages/TestDataPage.tsx(42,42): error TS18046: 'error' is of type 'unknown'.
+src/pages/admin/AdminReviewsPage.tsx(300,31): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.
+src/pages/admin/AdminReviewsPage.tsx(394,17): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.
+Checked 146 files in 336ms. No fixes applied.
